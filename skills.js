@@ -303,5 +303,22 @@ window.SKILLS = [
     installNote: "這是電腦工具，不是 skill。電腦要先裝好 Antigravity 2.0；把下面這段貼到 Antigravity 或 Claude Code 的對話框，AI 會先檢查並安裝 Node.js、Git，再下載並安裝套件。安裝時會關閉 Antigravity，記得先存檔。",
     installCmd: "幫我安裝 Antigravity 2.0 繁體中文套件：https://github.com/workkkkkkez00m/antigravity2.0-zh-tw 。請依序完成，每一步做完確認成功再往下：①先檢查電腦有沒有 Node.js LTS 和 Git（node -v、git --version），沒有就幫我裝（Windows 用 winget install OpenJS.NodeJS.LTS 與 winget install Git.Git；macOS 用 Homebrew：brew install node git，沒有 Homebrew 就先裝），裝好後重開終端機再確認版本。②照 README 的「傳統版」步驟：git clone 到我的下載資料夾，在資料夾內執行 npm install。③依我的作業系統執行安裝（Windows：install-win.bat；macOS：install-macos.command），遇到確認提示時先問我。④完成後提醒我重新啟動 Antigravity。過程中出錯請用白話告訴我原因與下一步。",
     updated: "2026-11-26"
+  },
+  {
+    name: "Hex 語音聽寫繁體中文設定",
+    slug: "hex-zh-hant",
+    shared: true,
+    author: "三師爸",
+    authorUrl: "https://github.com/mathruffian-dot",
+    ai: ["Claude"],
+    aiNote: "這是 Windows 電腦工具，不是 skill；可請 Claude Code 等 agent 代為安裝，或自己在 PowerShell 執行一行指令。",
+    url: "https://github.com/mathruffian-dot/hex-zh-hant",
+    summary: "這不是 skill，是讓本機語音聽寫工具 Hex 在 Windows 一鍵裝好，並把聽寫出來的簡體字自動轉成繁體台灣用語（軟件→軟體、內存→記憶體）。介面也會切成繁體中文，聽寫快捷鍵預設改為 Ctrl+Alt+Space，避開注音的中英切換。",
+    cat: "工具",
+    icon: "speaker",
+    color: "#5c8d3c",
+    installNote: "限 Windows。把下面這段貼到 Claude Code（Windows）的對話框，AI 會下載並執行安裝腳本（沒有 Hex 會先裝官方版），完成後幫你檢查三項設定。也可以自己在 PowerShell 貼上 README 裡的一行指令。",
+    installCmd: "幫我安裝並設定 Hex 繁體中文聽寫：https://github.com/mathruffian-dot/hex-zh-hant 。請先讀 repo 的 README 與 AGENTS.md，再依序完成，每一步確認成功再往下：①確認這台是 Windows，並可使用 PowerShell。②在 PowerShell 執行：powershell -ExecutionPolicy Bypass -Command \"iwr https://raw.githubusercontent.com/mathruffian-dot/hex-zh-hant/main/install-windows.ps1 -OutFile i.ps1; ./i.ps1\"（沒有 Hex 時腳本會自動安裝官方版；如果我已經有習慣的聽寫快捷鍵，先問我要不要加 -SkipHotkey）。③驗證三件事：hex commands check 要有 3 transformations、hex settings get ui_language 是 zh-Hant、hex settings get dictation_processing.default_mode 內含 s2twp。④請我實際講一句話試聽寫，再用 hex history --raw --limit 1 確認 final_text 是繁體。出錯請用白話說明原因與下一步。",
+    updated: "2026-12-13"
   }
 ];
