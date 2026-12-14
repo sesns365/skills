@@ -238,7 +238,7 @@
   var skills = (window.SKILLS || []).filter(function(s){return !s.hidden});
   var cat = "全部";
   var $ = function(id){return document.getElementById(id)};
-  var TAB = {"全部":"var(--hl-yellow)","網站":"var(--hl-blue)","特教":"var(--hl-pink)","國語文":"var(--hl-blue)","數學":"var(--hl-green)","評量與報讀":"var(--hl-pink)","教材製作":"var(--orange-soft)"};
+  var TAB = {"全部":"var(--hl-yellow)","網站":"var(--hl-blue)","特教":"var(--hl-pink)","生活小工具":"var(--hl-green)","國語文":"var(--hl-blue)","數學":"var(--hl-green)","評量與報讀":"var(--hl-pink)","教材製作":"var(--orange-soft)"};
   var ICONS = {
     book:'<path d="M2 5.5C4 4.5 7 4.3 12 6.5c5-2.2 8-2 10-1v13c-2-1-5-1.2-10 1-5-2.2-8-2-10-1z"/><path d="M12 6.5v13"/>',
     pen:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
@@ -263,7 +263,7 @@
     {id:"public",name:"公開",bg:"var(--hl-yellow)",note:"特工365 製作、公開分享：按「複製」貼給 AI 就能用，也可到 GitHub 下載。"},
     {id:"private",name:"私人",bg:"var(--hl-green)",note:"特工365 自用的 skill，這裡只展示功能說明，不開放下載。"},
     {id:"shared",name:"他人分享",bg:"var(--hl-pink)",note:"其他老師分享的好用 skill 與 skill 網站，版權屬原作者，下載與說明請到原作者頁面。"},
-    {id:"prompt",name:"提示詞",bg:"var(--orange-soft)",note:"整理好的好用提示詞：先看預覽，點「看完整提示詞」展開全文，按「複製」貼到任何 AI 就能用。【黃底】的地方換成你的內容。"}
+    {id:"prompt",name:"提示詞",bg:"var(--orange-soft)",note:"整理好的好用提示詞：先看預覽，點「看完整提示詞」展開全文，按「複製」貼到任何 AI 就能用。黃底的地方換成你的內容。"}
   ];
   var prompts=(window.PROMPTS||[]).filter(function(p){return !p.hidden});
   function zoneOf(s){return s.shared?"shared":s.private?"private":"public"}
@@ -307,7 +307,7 @@
       (s.fit?'<p class="fit"><b>適用：</b>'+esc(s.fit)+'</p>':'')+
       '<a class="go" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+GLOBE+'逛逛這個網站 ↗</a>'+
       '<div class="foot"><span>'+(s.updated?'收錄 '+esc(s.updated):'')+'</span></div></article>'}
-  function hlPh(t){return esc(t).replace(/【([^】]*)】/g,'<span class="ph">【$1】</span>')}
+  function hlPh(t){return esc(t).replace(/(【[^】]*】|［[^］]*］)/g,'<span class="ph">$1</span>')}
   function promptCard(p){
     return '<article class="card" style="--c:#f39801;--tab:'+(TAB[p.cat]||"var(--orange-soft)")+'">'+
       '<div><span class="label">'+esc(p.cat||"提示詞")+'</span><h2>'+esc(p.title)+'</h2></div>'+
@@ -373,7 +373,7 @@
   var pd={p:null,from:null};
   function openPd(slug,from){var p=promptOf(slug);if(!p)return;pd.p=p;pd.from=from;
     $("pdCat").textContent=p.cat||"提示詞";$("pdTitle").textContent=p.title;$("pdAi").innerHTML=aiRow(p).replace(/^<div class="ai">|<\/div>$/g,"");
-    $("pdTip").textContent=p.tip||"【黃底】的地方換成你的內容，再貼到 AI 送出。";$("pdFull").innerHTML=hlPh(p.prompt);
+    $("pdTip").textContent=p.tip||"黃底的地方換成你的內容，再貼到 AI 送出。";$("pdFull").innerHTML=hlPh(p.prompt);
     $("pd").hidden=false;document.body.style.overflow="hidden";$("pdClose").focus();
     try{history.replaceState(null,"","#prompt/"+p.slug)}catch(err){}}
   function closePd(){$("pd").hidden=true;document.body.style.overflow="";try{history.replaceState(null,"","#prompt")}catch(err){}if(pd.from)pd.from.focus()}
