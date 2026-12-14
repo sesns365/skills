@@ -320,5 +320,45 @@ window.SKILLS = [
     installNote: "限 Windows。把下面這段貼到 Claude Code（Windows）的對話框，AI 會下載並執行安裝腳本（沒有 Hex 會先裝官方版），完成後幫你檢查三項設定。也可以自己在 PowerShell 貼上 README 裡的一行指令。",
     installCmd: "幫我安裝並設定 Hex 繁體中文聽寫：https://github.com/mathruffian-dot/hex-zh-hant 。請先讀 repo 的 README 與 AGENTS.md，再依序完成，每一步確認成功再往下：①確認這台是 Windows，並可使用 PowerShell。②在 PowerShell 執行：powershell -ExecutionPolicy Bypass -Command \"iwr https://raw.githubusercontent.com/mathruffian-dot/hex-zh-hant/main/install-windows.ps1 -OutFile i.ps1; ./i.ps1\"（沒有 Hex 時腳本會自動安裝官方版；如果我已經有習慣的聽寫快捷鍵，先問我要不要加 -SkipHotkey）。③驗證三件事：hex commands check 要有 3 transformations、hex settings get ui_language 是 zh-Hant、hex settings get dictation_processing.default_mode 內含 s2twp。④請我實際講一句話試聽寫，再用 hex history --raw --limit 1 確認 final_text 是繁體。出錯請用白話說明原因與下一步。",
     updated: "2026-12-13"
+  },
+  // ===== 他人分享的 skill 網站（shared: true、site: true、cat: "網站"）=====
+  // site＝網站卡；url＝網站網址；count＝收錄數量（可省略）；tags＝主題小標籤；fit＝適用工具；shots＝首頁截圖（可省略，沒有時顯示網址框）。
+  {
+    name: "米克師｜教學 Skills 專區",
+    slug: "site-spedmix",
+    shared: true, site: true, cat: "網站",
+    author: "米克師",
+    url: "https://spedmix.com/skills",
+    tags: ["特教 AI", "考卷與學習單", "備課助手", "報讀網頁"],
+    fit: "Claude Code、Codex 等能讀寫檔案的 AI Agent（網頁版聊天無法安裝）",
+    summary: "米克師整理的教學 skill 集合頁，每個 skill 都附一鍵複製的安裝指令，貼給 AI Agent 就能裝好，用來出考卷、做學習單或報讀網頁。",
+    color: "#3a7bd5",
+    updated: "2026-12-14"
+  },
+  {
+    name: "臺灣教師教學技能庫",
+    slug: "site-tw-edu-skills",
+    shared: true, site: true, cat: "網站",
+    author: "吳奇",
+    url: "https://github.com/FW1201/tw-edu-skills",
+    tags: ["課程設計", "評量命題", "班級經營", "教育行政"],
+    fit: "Codex、Claude Code",
+    summary: "吳奇老師（數位敘事力社群）為台灣 K-12 老師做的開源 skill 套件，涵蓋教案、命題、親師溝通、校務文書等面向，老師保有教學判斷權。",
+    color: "#3a7bd5",
+    updated: "2026-12-14"
+  },
+  {
+    name: "三師爸 Codex 懶人包",
+    slug: "site-codex-lazy-packs",
+    shared: true, site: true, cat: "網站",
+    author: "三師爸",
+    authorUrl: "https://github.com/mathruffian-dot",
+    url: "https://github.com/mathruffian-dot/codex-lazy-packs",
+    count: 15, countUnit: "個懶人包",
+    tags: ["環境建置", "連接 GitHub", "NotebookLM", "Obsidian 第二大腦"],
+    fit: "Codex（桌面版、IDE 擴充、CLI）",
+    summary: "Claude Code 懶人包的 Codex 版本：用一份份 MD 檔教 AI 幫你自動完成環境建置、帳號連接、資料庫與筆記工具設定。",
+    color: "#3a7bd5",
+    updated: "2026-12-14"
   }
 ];
