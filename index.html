@@ -180,6 +180,10 @@
   .pd-foot{display:flex;gap:10px;justify-content:flex-end;padding:12px 22px 18px;border-top:2px dashed color-mix(in srgb,var(--line) 30%,transparent)}
   .pd-foot .copy{font-size:17px;padding:0 22px}
   @media (max-width:480px){.pd{padding:0}.pd-box{border-radius:0;height:100%}.pd-foot .copy{flex:1;justify-content:center}}
+  .dl{display:flex;justify-content:center;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;background:var(--hl-green);
+    border:2px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;box-shadow:2px 2px 0 var(--line)}
+  .dl svg{width:18px;height:18px} .dl:hover{filter:brightness(.96)} .dl:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  .pd-foot .dl{font-size:17px}
   footer{text-align:center;font-size:13px;color:var(--muted)}
   footer a{color:var(--green)}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:10px;
@@ -226,7 +230,7 @@
     <div class="pd-head"><div><span id="pdCat" class="label" style="--tab:var(--orange-soft)"></span><h2 id="pdTitle"></h2><div id="pdAi" class="ai" style="margin-top:6px"></div></div>
       <button id="pdClose" class="lb-btn" type="button" aria-label="關閉">✕</button></div>
     <div class="pd-body"><p id="pdTip" class="pd-tip"></p><pre id="pdFull" class="full"></pre></div>
-    <div class="pd-foot"><button id="pdCopy" class="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>複製完整提示詞</span></button></div>
+    <div class="pd-foot"><span id="pdDl"></span><button id="pdCopy" class="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>複製完整提示詞</span></button></div>
   </div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -308,6 +312,8 @@
       '<a class="go" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+GLOBE+'逛逛這個網站 ↗</a>'+
       '<div class="foot"><span>'+(s.updated?'收錄 '+esc(s.updated):'')+'</span></div></article>'}
   function hlPh(t){return esc(t).replace(/(【[^】\n]*】|［[^］\n]*］|\[[^\]\n]*\])/g,'<span class="ph">$1</span>')}
+  var DL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>';
+  function dlBtn(p){return p.download?'<a class="dl" href="'+esc(p.download)+'" download>'+DL_SVG+esc(p.downloadName||"下載檔案")+'</a>':''}
   function promptCard(p){
     return '<article class="card" style="--c:#f39801;--tab:'+(TAB[p.cat]||"var(--orange-soft)")+'">'+
       '<div><span class="label">'+esc(p.cat||"提示詞")+'</span><h2>'+esc(p.title)+'</h2></div>'+
@@ -315,6 +321,7 @@
       '<div class="pv" aria-hidden="true">'+hlPh(p.prompt)+'</div>'+aiRow(p)+
       '<div class="acts"><button class="more" type="button" data-p="'+esc(p.slug)+'">看完整提示詞</button>'+
       '<button class="copy" type="button" data-p="'+esc(p.slug)+'">'+COPY_SVG+'<span>複製</span></button></div>'+
+      (p.download?'<div class="acts">'+dlBtn(p).replace('class="dl"','class="dl" style="flex:1"')+'</div>':'')+
       '<div class="foot"><span>'+(p.updated?'更新 '+esc(p.updated):'')+'</span></div></article>'}
   function card(s){
       if(s.site)return siteCard(s);
@@ -373,7 +380,7 @@
   var pd={p:null,from:null};
   function openPd(slug,from){var p=promptOf(slug);if(!p)return;pd.p=p;pd.from=from;
     $("pdCat").textContent=p.cat||"提示詞";$("pdTitle").textContent=p.title;$("pdAi").innerHTML=aiRow(p).replace(/^<div class="ai">|<\/div>$/g,"");
-    $("pdTip").textContent=p.tip||"黃底的地方換成你的內容，再貼到 AI 送出。";$("pdFull").innerHTML=hlPh(p.prompt);
+    $("pdTip").textContent=p.tip||"黃底的地方換成你的內容，再貼到 AI 送出。";$("pdFull").innerHTML=hlPh(p.prompt);$("pdDl").innerHTML=dlBtn(p);
     $("pd").hidden=false;document.body.style.overflow="hidden";$("pdClose").focus();
     try{history.replaceState(null,"","#prompt/"+p.slug)}catch(err){}}
   function closePd(){$("pd").hidden=true;document.body.style.overflow="";try{history.replaceState(null,"","#prompt")}catch(err){}if(pd.from)pd.from.focus()}

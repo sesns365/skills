@@ -1,6 +1,6 @@
 // 特工365 提示詞清單（「提示詞」分頁）
 // title＝標題、slug＝英文代號（網址 #prompt/代號 可直接打開這則）、cat＝分類、ai＝適用平台、summary＝一句話說明、
-// prompt＝完整提示詞（用【】標出要換成自己內容的地方，網頁會自動上色）、tip＝使用小提醒（可省略）、updated＝更新日期。
+// prompt＝完整提示詞（用【】標出要換成自己內容的地方，網頁會自動上色）、tip＝使用小提醒（可省略）、updated＝更新日期；download＝可下載檔案路徑（放 downloads/）、downloadName＝下載按鈕文字（可省略）。
 // 新增提示詞：複製下面範例格式，貼進 window.PROMPTS 的 [ ] 裡。清單是空的時，網頁不會顯示「提示詞」分頁。
 // {
 //   title: "社會故事改寫", slug: "social-story-rewrite", cat: "特教", ai: ["Claude", "ChatGPT", "Gemini"],
@@ -10,6 +10,8 @@ window.PROMPTS = [
   {
     title: "專屬 Windows 滑鼠指標（通用版）",
     slug: "windows-cursor",
+    download: "downloads/windows-cursor-designer-skill.zip",
+    downloadName: "下載 skill 壓縮檔",
     cat: "生活小工具",
     ai: ["Claude", "ChatGPT", "Gemini"],
     aiNote: "ChatGPT、Gemini 適合先生草圖；能執行程式的 AI（如 Claude Code）可以直接做出 .cur／.ani 檔。",
