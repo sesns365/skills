@@ -307,7 +307,7 @@
       (s.fit?'<p class="fit"><b>適用：</b>'+esc(s.fit)+'</p>':'')+
       '<a class="go" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+GLOBE+'逛逛這個網站 ↗</a>'+
       '<div class="foot"><span>'+(s.updated?'收錄 '+esc(s.updated):'')+'</span></div></article>'}
-  function hlPh(t){return esc(t).replace(/(【[^】]*】|［[^］]*］)/g,'<span class="ph">$1</span>')}
+  function hlPh(t){return esc(t).replace(/(【[^】\n]*】|［[^］\n]*］|\[[^\]\n]*\])/g,'<span class="ph">$1</span>')}
   function promptCard(p){
     return '<article class="card" style="--c:#f39801;--tab:'+(TAB[p.cat]||"var(--orange-soft)")+'">'+
       '<div><span class="label">'+esc(p.cat||"提示詞")+'</span><h2>'+esc(p.title)+'</h2></div>'+
