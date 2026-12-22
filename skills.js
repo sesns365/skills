@@ -321,6 +321,28 @@ window.SKILLS = [
     installCmd: "幫我安裝並設定 Hex 繁體中文聽寫：https://github.com/mathruffian-dot/hex-zh-hant 。請先讀 repo 的 README 與 AGENTS.md，再依序完成，每一步確認成功再往下：①確認這台是 Windows，並可使用 PowerShell。②在 PowerShell 執行：powershell -ExecutionPolicy Bypass -Command \"iwr https://raw.githubusercontent.com/mathruffian-dot/hex-zh-hant/main/install-windows.ps1 -OutFile i.ps1; ./i.ps1\"（沒有 Hex 時腳本會自動安裝官方版；如果我已經有習慣的聽寫快捷鍵，先問我要不要加 -SkipHotkey）。③驗證三件事：hex commands check 要有 3 transformations、hex settings get ui_language 是 zh-Hant、hex settings get dictation_processing.default_mode 內含 s2twp。④請我實際講一句話試聽寫，再用 hex history --raw --limit 1 確認 final_text 是繁體。出錯請用白話說明原因與下一步。",
     updated: "2026-12-13"
   },
+  {
+    name: "SVG 動畫場景製作（SVG 動畫圖鑑）",
+    slug: "svg-scene-maker",
+    shared: true,
+    author: "erwin50331",
+    authorUrl: "https://github.com/erwin50331",
+    ai: ["Claude"],
+    aiNote: "Claude 網頁版可上傳 zip 到「技能（Skills）」使用；Claude Code 複製到 ~/.claude/skills/。網站上的 142 組場景與 Prompt 不用安裝就能下載、複製。",
+    shots: [
+      { src: "https://raw.githubusercontent.com/erwin50331/svg-scene-atlas/HEAD/thumbs/sc-19-day.jpg", cap: "里斯本坡道電車（扁平插畫，圖片取自原作者 repo）" },
+      { src: "https://raw.githubusercontent.com/erwin50331/svg-scene-atlas/HEAD/thumbs/sc-73-night.jpg", cap: "東京隅田川的花火大會（剪紙層疊，圖片取自原作者 repo）" }
+    ],
+    url: "https://github.com/erwin50331/svg-scene-atlas",
+    summary: "《SVG 動畫圖鑑》作者把 142 組原創寬幅動畫場景的做法打包成 skill：一句話做出單一 HTML 的互動插畫，有日夜循環、可點的人物與車船、可觸發的表演秀和原創配樂，19 種畫風可選。也可到網站 svg-scene-atlas.pages.dev 直接下載現成場景放進網頁或簡報。",
+    cat: "教材製作",
+    icon: "play",
+    color: "#3446c9",
+    say: "用剪紙層疊風格做一組「臺南孔廟的黃昏」SVG 動畫場景，要有日夜循環和可以點的人物",
+    installNote: "把下面這段貼到 Claude Code 的對話框，AI 會先檢查並安裝 Git、Python，再把 skill 裝好。用 Claude 網頁版的話，下載 repo 裡的 skill/svg-scene-maker.zip，到設定的「技能（Skills）」上傳即可。",
+    installCmd: "幫我安裝 svg-scene-maker 這個 skill：https://github.com/erwin50331/svg-scene-atlas 。請依序完成，每一步確認成功再往下：①檢查電腦有沒有 Git 和 Python 3（git --version、python --version），沒有就幫我裝（Windows 用 winget install Git.Git 與 winget install Python.Python.3.12；macOS 用 Homebrew：brew install git python，沒有 Homebrew 就先裝），裝好後重開終端機再確認版本。②把 repo git clone 到暫存資料夾（可用 --depth 1）。③把 repo 裡的 skill/svg-scene-maker 整個資料夾複製到 ~/.claude/skills/svg-scene-maker（Windows 是 %USERPROFILE%\\.claude\\skills\\svg-scene-maker），已有舊版就先問我要不要覆蓋。④確認 SKILL.md 在那個資料夾裡，告訴我裝好了，並提醒我重新開一個對話，說「做一組 SVG 動畫場景」就能使用。出錯請用白話說明原因與下一步。",
+    updated: "2026-12-22"
+  },
   // ===== 他人分享的 skill 網站（shared: true、site: true、cat: "網站"）=====
   // site＝網站卡；url＝網站網址；count＝收錄數量（可省略）；tags＝主題小標籤；fit＝適用工具；shots＝首頁截圖（可省略，沒有時顯示網址框）。
   {
