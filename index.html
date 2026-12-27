@@ -165,6 +165,7 @@
   .pv{position:relative;font-family:var(--font);font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:break-all;background:var(--paper);
     border:2px dashed color-mix(in srgb,var(--line) 45%,transparent);border-radius:12px;padding:10px 12px;max-height:8.6em;overflow:hidden}
   .pv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.6em;background:linear-gradient(transparent,var(--paper))}
+  .sec{color:var(--green)}
   .ph{background:var(--hl-yellow);border-radius:3px;padding:0 2px;font-weight:700}
   .acts{display:flex;gap:10px;flex-wrap:wrap}
   .more{flex:1;font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;box-shadow:2px 2px 0 var(--line)}
@@ -235,8 +236,8 @@
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="skills.js?v=20261222a"></script>
-<script src="prompts.js?v=20261222a"></script>
+<script src="skills.js?v=20261227a"></script>
+<script src="prompts.js?v=20261227a"></script>
 <script>
 (function(){
   var skills = (window.SKILLS || []).filter(function(s){return !s.hidden});
@@ -311,7 +312,8 @@
       (s.fit?'<p class="fit"><b>適用：</b>'+esc(s.fit)+'</p>':'')+
       '<a class="go" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+GLOBE+'逛逛這個網站 ↗</a>'+
       '<div class="foot"><span>'+(s.updated?'收錄 '+esc(s.updated):'')+'</span></div></article>'}
-  function hlPh(t){return esc(t).replace(/(【[^】\n]*】|［[^］\n]*］|\[[^\]\n]*\])/g,'<span class="ph">$1</span>')}
+  function hlPh(t){return esc(t).split("\n").map(function(l){return /^【[^】]*】$/.test(l)?'<b class="sec">'+l+'</b>':
+    l.replace(/(【[^】]*】|［[^］]*］|\[[^\]]*\])/g,'<span class="ph">$1</span>')}).join("\n")}
   var DL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>';
   function dlBtn(p){return p.download?'<a class="dl" href="'+esc(p.download)+'" download>'+DL_SVG+esc(p.downloadName||"下載檔案")+'</a>':''}
   function promptCard(p){
