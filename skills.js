@@ -76,7 +76,8 @@ window.SKILLS = [
     name: "注音字體小幫手",
     slug: "zhuyin-font-embed",
     ai: ["Claude", "ChatGPT", "Gemini"],
-    aiNote: "內嵌字型、破音字校對頁、Word 需 Claude Code；ChatGPT、Gemini 為線上字型簡化版。",
+    aiNote: "電腦上的 Claude Code、Codex、Antigravity 功能完整；ChatGPT、Gemini 網頁版若不能執行程式，為線上字型簡化版。",
+    installCmd: "安裝這個 skill：https://github.com/sesns365/zhuyin-font-embed 。請依序完成，每一步確認成功再往下：①檢查電腦有沒有 Python 3 和 Git（python --version、git --version），沒有就幫我裝（Windows 用 winget install Python.Python.3.12、winget install Git.Git；Mac 用 brew install python git），裝好後重開終端機確認。②下載 repo，把裡面的 zhuyin-font-embed 資料夾複製到你讀取 skill 的位置：Claude Code 是 ~/.claude/skills/，Codex 和 Antigravity 是 ~/.agents/skills/（Antigravity IDE 讀不到時改放 ~/.gemini/config/skills/）；已有舊版就整個換新。③執行 pip install fonttools brotli lxml pypdfium2 pillow rapidocr onnxruntime。④讀完 SKILL.md，執行 scripts/repair.py --help 確認程式能跑，再告訴我裝在哪裡。之後我說「加注音」「修訂破音字」或給你 PDF、圖片時，照 SKILL.md 用 scripts 裡的程式處理，不要自己重做檔案。",
     shots: [
       { src: "shots/zhuyin-font-embed-1.jpg", cap: "字旁直接帶注音，沒裝字型也看得到" },
       { src: "shots/zhuyin-font-embed-2.jpg", cap: "破音字校對頁：點一下就能改讀音" },
