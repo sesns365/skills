@@ -73,7 +73,7 @@ window.SKILLS = [
     updated: "2026-11-12"
   },
   {
-    name: "內嵌注音字體小幫手",
+    name: "注音字體小幫手",
     slug: "zhuyin-font-embed",
     ai: ["Claude", "ChatGPT", "Gemini"],
     aiNote: "內嵌字型、破音字校對頁、Word 需 Claude Code；ChatGPT、Gemini 為線上字型簡化版。",
