@@ -83,7 +83,7 @@ window.SKILLS = [
       { src: "shots/zhuyin-font-embed-3.jpg", cap: "17 套注音字型可選，含看注音寫國字的加框版" }
     ],
     url: "https://github.com/sesns365/zhuyin-font-embed",
-    summary: "讓學習單、網頁、互動遊戲、PDF、Word 字旁直接帶注音（預設字嗨注音標楷，共 17 套可選），字型內嵌，沒裝字型的電腦也看得到。破音字自動判斷，拿不準的列在校對頁點一下就能改。",
+    summary: "讓學習單、網頁、互動遊戲、PDF、Word 字旁直接帶注音（預設字嗨注音標楷，共 17 套可選），字型內嵌，沒裝字型的電腦也看得到。破音字自動判斷，拿不準的列在校對頁點一下就能改。原本就有注音的 Word、PowerPoint、網頁，也能只修訂破音字、維持原檔格式。",
     cat: "教材製作",
     icon: "zhuyin",
     color: "#e08a00",
