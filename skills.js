@@ -79,16 +79,17 @@ window.SKILLS = [
     aiNote: "內嵌字型、破音字校對頁、Word 需 Claude Code；ChatGPT、Gemini 為線上字型簡化版。",
     shots: [
       { src: "shots/zhuyin-font-embed-1.jpg", cap: "字旁直接帶注音，沒裝字型也看得到" },
-      { src: "shots/zhuyin-font-embed-2.jpg", cap: "破音字校對頁：點一下就能改讀音" }
+      { src: "shots/zhuyin-font-embed-2.jpg", cap: "破音字校對頁：點一下就能改讀音" },
+      { src: "shots/zhuyin-font-embed-3.jpg", cap: "17 套注音字型可選，含看注音寫國字的加框版" }
     ],
     url: "https://github.com/sesns365/zhuyin-font-embed",
-    summary: "讓學習單、網頁、互動遊戲、PDF、Word 字旁直接帶注音（預設字嗨注音標楷），字型內嵌，沒裝字型的電腦也看得到。破音字自動判斷，拿不準的列在校對頁點一下就能改。",
+    summary: "讓學習單、網頁、互動遊戲、PDF、Word 字旁直接帶注音（預設字嗨注音標楷，共 17 套可選），字型內嵌，沒裝字型的電腦也看得到。破音字自動判斷，拿不準的列在校對頁點一下就能改。",
     cat: "教材製作",
     icon: "zhuyin",
     color: "#e08a00",
     say: "幫這份學習單加上注音",
     tags: ["注音", "教材製作", "UDL", "特教"],
-    updated: "2026-11-17"
+    updated: "2026-12-28"
   },
   {
     name: "圖解識字",
