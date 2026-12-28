@@ -77,14 +77,15 @@ window.SKILLS = [
     slug: "zhuyin-font-embed",
     ai: ["Claude", "ChatGPT", "Gemini"],
     aiNote: "電腦上的 Claude Code、Codex、Antigravity 功能完整；ChatGPT、Gemini 網頁版若不能執行程式，為線上字型簡化版。",
-    installCmd: "安裝這個 skill：https://github.com/sesns365/zhuyin-font-embed 。請依序完成，每一步確認成功再往下：①檢查電腦有沒有 Python 3 和 Git（python --version、git --version），沒有就幫我裝（Windows 用 winget install Python.Python.3.12、winget install Git.Git；Mac 用 brew install python git），裝好後重開終端機確認。②下載 repo，把裡面的 zhuyin-font-embed 資料夾複製到你讀取 skill 的位置：Claude Code 是 ~/.claude/skills/，Codex 和 Antigravity 是 ~/.agents/skills/（Antigravity IDE 讀不到時改放 ~/.gemini/config/skills/）；已有舊版就整個換新。③執行 pip install fonttools brotli lxml pypdfium2 pillow rapidocr onnxruntime。④讀完 SKILL.md，執行 scripts/repair.py --help 確認程式能跑，再告訴我裝在哪裡。之後我說「加注音」「修訂破音字」或給你 PDF、圖片時，照 SKILL.md 用 scripts 裡的程式處理，不要自己重做檔案。",
+    installNote: "第一次安裝和更新都用這段。Codex 顯示沒有權限或無法連線時，請照 GitHub 說明裡的 PowerShell 做法安裝。",
+    installCmd: "安裝或更新這個 skill：https://github.com/sesns365/zhuyin-font-embed 。請依序完成，每一步確認成功再往下：①檢查電腦有沒有 Python 3 和 Git（python --version、git --version），沒有就幫我裝（Windows 用 winget install Python.Python.3.12、winget install Git.Git；Mac 用 brew install python git），裝好後重開終端機確認。②重新下載最新版 repo（不要用以前下載的舊檔），把裡面的 zhuyin-font-embed 資料夾複製到你讀取 skill 的位置：Claude Code 是 ~/.claude/skills/，Codex 和 Antigravity 是 ~/.agents/skills/（Antigravity IDE 讀不到時改放 ~/.gemini/config/skills/）；已有舊版就整個換新。③執行 pip install fonttools brotli lxml pypdfium2 pillow rapidocr onnxruntime。④讀完 SKILL.md，執行 scripts/repair.py --help 確認程式能跑，再告訴我裝在哪裡。之後我說「加注音」「修訂破音字」或給你 PDF、圖片時，照 SKILL.md 用 scripts 裡的程式處理，不要自己重做檔案。",
     shots: [
       { src: "shots/zhuyin-font-embed-1.jpg", cap: "字旁直接帶注音，沒裝字型也看得到" },
       { src: "shots/zhuyin-font-embed-2.jpg", cap: "破音字校對頁：點一下就能改讀音" },
       { src: "shots/zhuyin-font-embed-3.jpg", cap: "17 套注音字型可選，含看注音寫國字的加框版" }
     ],
     url: "https://github.com/sesns365/zhuyin-font-embed",
-    summary: "讓學習單、網頁、互動遊戲、PDF、Word 字旁直接帶注音（預設字嗨注音標楷，共 17 套可選），字型內嵌，沒裝字型的電腦也看得到。破音字自動判斷，拿不準的列在校對頁點一下就能改。原本就有注音的 Word、PowerPoint、網頁，也能只修訂破音字、維持原檔格式。PDF、照片可在原位置換成注音字，做成能修改、能列印的網頁。",
+    summary: "讓學習單、網頁、互動遊戲、PDF、Word 字旁直接帶注音（預設字嗨注音標楷，共 17 套可選），字型內嵌，沒裝字型的電腦也看得到。破音字自動判斷，拿不準的列在校對頁點一下就能改。原本就有注音的 Word、PowerPoint、網頁，也能只修訂破音字、維持原檔格式。PDF、照片可在原位置換成注音字，做成網頁後可以改字、換讀音、調整字的大小，再列印、存成 PDF 或存回圖片。",
     cat: "教材製作",
     icon: "zhuyin",
     color: "#e08a00",
