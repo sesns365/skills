@@ -10,7 +10,7 @@ window.PROMPTS = [
   {
     title: "專屬 Windows 滑鼠指標（通用版）",
     slug: "windows-cursor",
-    download: "downloads/windows-cursor-designer-skill.zip",
+    download: "downloads/windows-cursor-designer-skill.zip?v=20261228",
     downloadName: "下載 skill 壓縮檔",
     cat: "生活小工具",
     ai: ["Claude", "ChatGPT", "Gemini"],
